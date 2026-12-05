@@ -26,14 +26,16 @@ async function askTruck() {
     const data = await response.json();
     console.log(data);
 
-if(!response.ok) {
-    statusText.textContent = data.error;
-
+    if (!response.ok) {
+      statusText.textContent = data.error;
+      return;
+    }
     answer.textContent = data.reply;
 
-statusText.textContent = "";
-
-  } catch (error) {}
+    statusText.textContent = "";
+  } catch (error) {
+    statusText.textContent = "Can't reach the proxy. Try again in a minute.";
+  }
 
   statusText.textContent = "Asking the truck...";
   answer.textContent = "";
