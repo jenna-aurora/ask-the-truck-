@@ -1,18 +1,21 @@
-const proxyUrl = "https://proxy-key-sz43.onrender.com/";
+const proxyUrl = "https://proxy-key-sz43.onrender.com/chat";
 
 const questionBox = document.getElementById("question");
 const askButton = document.getElementById("ask-btn");
 const statusText = document.getElementById("status");
 const answer = document.getElementById("answer");
 
+console.log("script loaded");
+
 async function askTruck() {
+  console.log("Button clicked");
   if (questionBox.value.trim() === "") {
     statusText.textContent = "Please enter a question.";
     return;
   }
 
+  statusText.textContent = "Asking the truck...";
   answer.textContent = "";
-  statusText.textContent = "Thinking...";
 
   try {
     const response = await fetch(proxyUrl, {
@@ -36,9 +39,6 @@ async function askTruck() {
   } catch (error) {
     statusText.textContent = "Can't reach the proxy. Try again in a minute.";
   }
-
-  statusText.textContent = "Asking the truck...";
-  answer.textContent = "";
 }
 
 askButton.addEventListener("click", askTruck);
